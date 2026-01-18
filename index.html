@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chandradeep Regency - Luxury Hotel & Events</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Playfair Display', serif;
+            background-color: #fff;
+            color: #333;
+        }
+        header, footer {
+            background-color: #222;
+            color: #f5f5f5;
+            padding: 1rem 2rem;
+            text-align: center;
+        }
+        header h1, footer p {
+            margin: 0;
+        }
+        nav {
+            margin-top: 0.5rem;
+        }
+        nav a {
+            color: #f5f5f5;
+            text-decoration: none;
+            margin: 0 1rem;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: #ffb400;
+        }
+        .hero {
+            position: relative;
+            height: 60vh;
+            background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1470&q=80') center center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            z-index: 0;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 0 1rem;
+        }
+        .hero-content h2 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+        .hero-content p {
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.4;
+        }
+        .btn-primary {
+            background-color: #ffb400;
+            color: #222;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-primary:hover {
+            background-color: #e6a300;
+        }
+        main {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        section {
+            margin-bottom: 3rem;
+        }
+        h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #ffb400;
+            display: inline-block;
+            padding-bottom: 0.25rem;
+        }
+        .rooms {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .room {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+        }
+        .room img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        .room-content {
+            padding: 1rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .room-content h4 {
+            margin: 0 0 0.5rem 0;
+            font-weight: 700;
+        }
+        .room-content p {
+            flex-grow: 1;
+            margin: 0 0 1rem 0;
+            font-size: 0.95rem;
+            color: #555;
+        }
+        .amenities {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 1rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .amenities li {
+            background-color: #ffb400;
+            color: #222;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .booking-form {
+            background-color: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .booking-form label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        .booking-form input, .booking-form select {
+            width: 100%;
+            padding: 0.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: 'Playfair Display', serif;
+        }
+        .booking-form button {
+            width: 100%;
+            padding: 0.75rem;
+            background-color: #ffb400;
+            border: none;
+            font-weight: 700;
+            color: #222;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+        .booking-form button:hover {
+            background-color: #e6a300;
+        }
+        .events-section {
+            background: url('https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=1470&q=80') center center/cover no-repeat;
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 8px;
+            text-align: center;
+            backdrop-filter: brightness(0.6);
+        }
+        .events-section h3 {
+            color: #ffb400;
+            margin-bottom: 1rem;
+        }
+        .events-section p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            line-height: 1.5;
+        }
+        @media (max-width: 600px) {
+            .hero-content h2 {
+                font-size: 2rem;
+            }
+            .hero-content p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Chandradeep Regency</h1>
+        <nav>
+            <a href="#rooms">Rooms</a>
+            <a href="#booking">Book Now</a>
+            <a href="#events">Events</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Welcome to Chandradeep Regency</h2>
+            <p>Experience luxury, comfort, and unforgettable moments. Perfect for parties, weddings, birthdays, and special events.</p>
+            <a href="#booking" class="btn-primary">Book Your Stay</a>
+        </div>
+    </section>
+
+    <main>
+        <section id="rooms">
+            <h3>Our Rooms</h3>
+            <div class="rooms">
+                <article class="room">
+                    <img src="https://images.unsplash.com/photo-1560184897-6a9b5f8f8a4e?auto=format&fit=crop&w=800&q=80" alt="Deluxe Room">
+                    <div class="room-content">
+                        <h4>Deluxe Room</h4>
+                        <p>Spacious room with king-size bed, modern decor, and city view.</p>
+                        <ul class="amenities">
+                            <li>Free Wi-Fi</li>
+                            <li>Air Conditioning</li>
+                            <li>Flat Screen TV</li>
+                            <li>Mini Bar</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="room">
+                    <img src="https://images.unsplash.com/photo-1501117716987-c8e3b7f1c7a5?auto=format&fit=crop&w=800&q=80" alt="Suite Room">
+                    <div class="room-content">
+                        <h4>Suite Room</h4>
+                        <p>Elegant suite with separate living area, luxurious bathroom, and premium amenities.</p>
+                        <ul class="amenities">
+                            <li>Jacuzzi</li>
+                            <li>Complimentary Breakfast</li>
+                            <li>Private Balcony</li>
+                            <li>24/7 Room Service</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="room">
+                    <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=800&q=80" alt="Standard Room">
+                    <div class="room-content">
+                        <h4>Standard Room</h4>
+                        <p>Comfortable and affordable room with all essential facilities.</p>
+                        <ul class="amenities">
+                            <li>Free Parking</li>
+                            <li>24-Hour Front Desk</li>
+                            <li>Tea/Coffee Maker</li>
+                            <li>Daily Housekeeping</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="booking">
+            <h3>Book Your Room</h3>
+            <form class="booking-form" onsubmit="return handleBooking(event)">
+                <label for="roomType">Room Type</label>
+                <select id="roomType" name="roomType" required>
+                    <option value="Deluxe Room">Deluxe Room</option>
+                    <option value="Suite Room">Suite Room</option>
+                    <option value="Standard Room">Standard Room</option>
+                </select>
+
+                <label for="checkIn">Check-In Date</label>
+                <input type="date" id="checkIn" name="checkIn" required>
+
+                <label for="checkOut">Check-Out Date</label>
+                <input type="date" id="checkOut" name="checkOut" required>
+
+                <label for="guests">Number of Guests</label>
+                <input type="number" id="guests" name="guests" min="1" max="10" required>
+
+                <button type="submit">Book Now</button>
+            </form>
+        </section>
+
+        <section id="events" class="events-section">
+            <h3>Host Your Events With Us</h3>
+            <p>Chandradeep Regency is the perfect venue for parties, birthday bashes, weddings, and corporate events. Our elegant spaces and professional service ensure your event is unforgettable.</p>
+        </section>
+
+        <section id="contact">
+            <h3>Contact Us</h3>
+            <p>For bookings and inquiries, please call us at <strong>+91 98765 43210</strong> or email <a href="mailto:info@chandradeepregency.com">info@chandradeepregency.com</a>.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Chandradeep Regency. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function handleBooking(event) {
+            event.preventDefault();
+            const roomType = document.getElementById('roomType').value;
+            const checkIn = document.getElementById('checkIn').value;
+            const checkOut = document.getElementById('checkOut').value;
+            const guests = document.getElementById('guests').value;
+
+            if(new Date(checkIn) >= new Date(checkOut)) {
+                alert('Check-Out date must be after Check-In date.');
+                return false;
+            }
+
+            alert(`Booking confirmed for ${roomType} from ${checkIn} to ${checkOut} for ${guests} guest(s). Thank you for choosing Chandradeep Regency!`);
+            event.target.reset();
+            return true;
+        }
+    </script>
+</body>
+</html>
